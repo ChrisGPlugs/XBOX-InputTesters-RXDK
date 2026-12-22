@@ -10,7 +10,7 @@ A launcher for three original Xbox input testers, built with RXDK:
 | Keyboard | `Input/DebugKeyboard`      | USB keyboard (console with typed commands)    |
 | Mouse    | `Input/DebugMouse`         | USB mouse movement, buttons, wheel            |
 
-Launcher title ID: `0x5842000C` ("Input Testers").
+Title ID: `0x494E5054` ("INPT"), shared by the launcher and the three testers.
 
 ## Using it
 
