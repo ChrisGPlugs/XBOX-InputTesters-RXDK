@@ -1,0 +1,34 @@
+# Artwork credits
+
+Only the finished 128x128 icons (`artwork/icon_*.png` / `.tga`) are in this
+repo; the source images below are not. To rebuild the icons, download each
+image from its link, save it in this folder under the heading's file name,
+and run `python artwork/make_icons.py`. The script trims faint shadows and
+empty margins itself.
+
+## gamepad_nelphine.png
+
+"Classic Xbox controller S in Vector" by **Nelphine**, published 29 Aug 2013.
+https://www.deviantart.com/nelphine/art/Classic-Xbox-controller-S-in-Vector-396759622
+
+Used for the launcher's Gamepad icon (`artwork/icon_gamepad.*`, scaled down by
+`artwork/make_icons.py`). The artist asks: "If you use my artwork please
+credit me!" © 2013–2026 Nelphine. No other licence is stated.
+
+## keyboard_hiclipart.png
+
+Keyboard clipart from HiClipart:
+https://www.hiclipart.com/free-transparent-background-png-clipart-ykpvx
+
+HiClipart states that its images are for non-commercial use, with no
+attribution required; credited here anyway. The original author is not named
+on the page. Used for the Keyboard icon.
+
+## mouse_muhammad_abdullah.png
+
+"Dark grey wireless computer mouse with scroll wheel" by **muhammad.abdullah**
+on Magnific:
+https://www.magnific.com/free-psd/dark-grey-wireless-computer-mouse-with-scroll-wheel_426595315.htm
+
+Free licence, attribution required. Used for the Mouse icon (the PNG from the
+download; any size works).

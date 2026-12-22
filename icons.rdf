@@ -1,0 +1,24 @@
+// Launcher menu icons (drawn by artwork/make_icons.py)
+out_packedresource Media\Icons.xpr
+out_error          Icons.err
+
+Texture GamepadIcon
+{
+   Source artwork\icon_gamepad.tga
+   Format D3DFMT_A8R8G8B8
+   Levels 1
+}
+
+Texture KeyboardIcon
+{
+   Source artwork\icon_keyboard.tga
+   Format D3DFMT_A8R8G8B8
+   Levels 1
+}
+
+Texture MouseIcon
+{
+   Source artwork\icon_mouse.tga
+   Format D3DFMT_A8R8G8B8
+   Levels 1
+}

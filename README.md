@@ -1,0 +1,112 @@
+# Input Testers (RXDK)
+
+A launcher for three original Xbox input testers, built with RXDK:
+
+![The launcher: Gamepad, Keyboard and Mouse cards](docs/launcher.png)
+
+| Tester   | From RXDK-Samples          | Tests                                         |
+|----------|----------------------------|-----------------------------------------------|
+| Gamepad  | `Input/Gamepad`            | buttons, sticks, triggers, rumble, dead zones |
+| Keyboard | `Input/DebugKeyboard`      | USB keyboard (console with typed commands)    |
+| Mouse    | `Input/DebugMouse`         | USB mouse movement, buttons, wheel            |
+
+Launcher title ID: `0x5842000C` ("Input Testers").
+
+## Using it
+
+The launcher shows a card for each tester, with a picture, a name and whether
+that device is connected. Any of the three devices can drive it:
+
+- **Gamepad:** D-pad or left stick to choose, **A** or **START** to start.
+- **Keyboard:** arrow keys or Tab to choose, **Enter** or Space to start.
+  **1**, **2**, **3** (or **G**, **K**, **M**) start a tester directly.
+- **Mouse:** point at a card and click the left button.
+
+To get back to the launcher from a tester:
+
+- any tester: hold **LT + RT + BACK** on a pad for one second
+- Keyboard tester: type `exit` in its console (Esc opens the console)
+- Mouse tester: press the left, right and wheel buttons together
+
+The samples framework's own **LT + RT + BLACK** still goes to the dashboard.
+
+Video: the testers draw a fixed 640x480 screen and have no 480p/720p/1080i
+code, so the launcher uses the same 640x480 mode.
+
+Keyboards and mice need a USB adapter on a controller port.
+
+## Disc layout
+
+```
+default.xbe              launcher           Media\  fonts + icons
+Gamepad\default.xbe      gamepad tester     Gamepad\Media\
+Keyboard\default.xbe     keyboard tester    Keyboard\Media\
+Mouse\default.xbe        mouse tester       Mouse\Media\
+```
+
+`XLaunchNewImage` keeps the `D:` mapping, so a tester started by the launcher
+still sees the launcher's folder as `D:\`. Each tester checks for
+`D:\<folder>\default.xbe` at startup and, if it's there, loads its media from
+`D:\<folder>\Media\` and returns to `D:\default.xbe`
+(`testers/common/launcher_link.h`). Run on its own, a tester uses `D:\Media\`
+and goes to the dashboard instead.
+
+## Building
+
+```
+pwsh -File tools/build-all.ps1            # testers, then launcher + ISO
+pwsh -File tools/build-all.ps1 -Clean     # from scratch
+```
+
+Outputs:
+
+- `out/Release/XISO/InputTesters.iso` for xemu
+- `out/dist/` to copy to the Xbox (FTP the whole folder)
+
+`tools/build-all.ps1` builds each tester in `testers/`, stages it into
+`Gamepad/`, `Keyboard/` and `Mouse/` (git-ignored), and then builds the
+launcher, whose `deployPaths` put those folders on the disc. The testers use
+the shared samples code in `../../RXDK-Samples/RxdkSamples/Common`.
+
+Icons and the title image are made by `artwork/make_icons.py`. The three menu
+icons are scaled from third-party images (see Credits). Only the finished
+128x128 icons are in git. To rebuild them, download the images from the
+links in `artwork/source/CREDITS.md` into `artwork/source/` under the names
+given there; without them the script keeps the committed icons. The title
+image is drawn by the script.
+`tools/make-titleimage.ps1` turns `artwork/titleimage-source.png` into
+`TITLEIMAGE.XBX` / `SAVEIMAGE.XBX`.
+
+## Changes to the samples
+
+Copies of the three samples live in `testers/`. Their changes:
+
+- Release builds with retail XBE flags; no ISO of their own; paths point at
+  RXDK-Samples' `Common`.
+- `launcher_link.h`: media path, LT+RT+BACK hold, return to launcher.
+- Gamepad: page hint also shows the launcher combo.
+- Mouse: the three-button combo returns to the launcher (was: dashboard).
+- Keyboard: new `exit` console command.
+- Each tester prints `INPUTTEST SCREEN <name>` to the debug output.
+  The launcher prints `INPUTTEST READY` and `INPUTTEST SCREEN launcher`.
+
+## Licence
+
+GPL-3.0-or-later (see `LICENSE.md`), like RXDK-Samples, which the testers in
+`testers/` come from. Those keep their original Microsoft / Team Resurgent
+notices.
+
+## Credits
+
+Menu icons (not covered by the GPL; details in `artwork/source/CREDITS.md`):
+
+- Gamepad: "Classic Xbox controller S in Vector" by **Nelphine**
+  (https://www.deviantart.com/nelphine/art/Classic-Xbox-controller-S-in-Vector-396759622),
+  used with credit as the artist asks.
+- Keyboard: clipart from HiClipart
+  (https://www.hiclipart.com/free-transparent-background-png-clipart-ykpvx),
+  free for non-commercial use.
+- Mouse: "Dark grey wireless computer mouse with scroll wheel" by
+  **muhammad.abdullah** on Magnific
+  (https://www.magnific.com/free-psd/dark-grey-wireless-computer-mouse-with-scroll-wheel_426595315.htm),
+  free with attribution.
