@@ -82,7 +82,9 @@ are made by `artwork/make_cover.py` from the source images, a background image
 and the XBOX Original Bold font (neither of those is in git). The rear cover,
 `artwork/cover/input-tester-back.png` (762x1080), is made by
 `artwork/make_back_cover.py` from the xemu screenshots in
-`artwork/cover/screens/` and the same font. The disc labels (800x800),
+`artwork/cover/screens/` and the same font. Those screenshots are 16:9, as xemu
+stretches the Xbox's 640x480 picture to fill its window;
+`artwork/cover/screens/4x3/` has the same four at 640x480 (4:3). The disc labels (800x800),
 `input-tester-disc.png` (under a blank Xbox disc overlay) and
 `input-tester-disc-no-overlay.png` (the printed ring only), are made by
 `artwork/make_disc.py` from the source images, the background, the overlay
