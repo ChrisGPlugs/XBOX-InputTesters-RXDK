@@ -82,7 +82,11 @@ are made by `artwork/make_cover.py` from the source images, a background image
 and the XBOX Original Bold font (neither of those is in git). The rear cover,
 `artwork/cover/input-tester-back.png` (762x1080), is made by
 `artwork/make_back_cover.py` from the xemu screenshots in
-`artwork/cover/screens/` and the same font.
+`artwork/cover/screens/` and the same font. The disc labels (800x800),
+`input-tester-disc.png` (under a blank Xbox disc overlay) and
+`input-tester-disc-no-overlay.png` (the printed ring only), are made by
+`artwork/make_disc.py` from the source images, the background, the overlay
+and the font (the overlay is not in git either).
 `tools/make-titleimage.ps1` turns `artwork/titleimage-source.png` into
 `TITLEIMAGE.XBX` / `SAVEIMAGE.XBX`.
 
