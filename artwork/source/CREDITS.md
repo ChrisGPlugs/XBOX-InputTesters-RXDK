@@ -32,3 +32,17 @@ https://www.magnific.com/free-psd/dark-grey-wireless-computer-mouse-with-scroll-
 
 Free licence, attribution required. Used for the Mouse icon (the PNG from the
 download; any size works).
+
+## Cover images (`artwork/cover/`)
+
+Front covers: made by `artwork/make_cover.py` from the three images above, plus:
+
+- a green grid background image supplied by the project owner (not in git;
+  pass its path to the script);
+- the title font, XBOX Original Bold, (c) Lyric West 2020, all rights
+  reserved. The font file is not in git; only the rendered text is in the
+  images.
+
+Rear cover (`input-tester-back.png`): made by `artwork/make_back_cover.py` from
+our own xemu screenshots of the launcher and testers (`cover/screens/`) and
+the same font. Its footer repeats the art credits above.
