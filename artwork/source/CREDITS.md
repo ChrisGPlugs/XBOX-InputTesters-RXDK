@@ -37,8 +37,11 @@ download; any size works).
 
 Front covers: made by `artwork/make_cover.py` from the three images above, plus:
 
-- a green grid background image supplied by the project owner (not in git;
-  pass its path to the script);
+- a green grid background image supplied by the project owner (pass its
+  path to the script). A 1024x576 version is in git as `artwork/OGX_BG.png`;
+  the committed covers and disc labels were made from a 762x974 portrait
+  version that is not, so remaking them from `OGX_BG.png` frames the grid a
+  little differently;
 - the title font, XBOX Original Bold, (c) Lyric West 2020, all rights
   reserved. The font file is not in git; only the rendered text is in the
   images.
