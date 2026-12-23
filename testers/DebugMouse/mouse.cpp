@@ -37,7 +37,7 @@ static DWORD ReadMouseCompat( DWORD dwPort, HANDLE hDevice )
         return MOUSE_COMPAT_NONE;
     printf( "INPUTTEST mouse port %lu flags 0x%02lx getreport %u x %u/%u\n",
             dwPort, Info.dwFlags, Info.bGetReportLength, Info.bXBit, Info.bXSize );
-    if( !( Info.dwFlags & XINPUT_DEBUG_MOUSE_INFO_BOOT_SET ) )
+    if( !( Info.dwFlags & ( XINPUT_DEBUG_MOUSE_INFO_BOOT_SET | XINPUT_DEBUG_MOUSE_INFO_REPORT_MODE ) ) )
         return MOUSE_COMPAT_NO_BOOT;
     if( Info.dwFlags & XINPUT_DEBUG_MOUSE_INFO_LEGACY_FAILS )
         return MOUSE_COMPAT_LEGACY;
