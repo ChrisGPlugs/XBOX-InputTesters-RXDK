@@ -136,6 +136,42 @@ def save(im, name):
     print("wrote", name)
 
 
+def load_art(filename):
+    """A trimmed source image from artwork/source/, or None when it is missing."""
+    path = os.path.join(HERE, "source", filename)
+    if not os.path.exists(path):
+        return None
+    src = Image.open(path).convert("RGBA")
+    src.putalpha(src.getchannel("A").point(lambda v: 0 if v < 16 else v))
+    return src.crop(src.getbbox())
+
+
+def title_source():
+    """256x256 source for TITLEIMAGE.XBX / SAVEIMAGE.XBX (tools/make-titleimage.ps1):
+    the three source images on black inside an Xbox-green frame. Keeps the
+    committed picture when the source images are not present."""
+    art = [load_art(n) for n in ("gamepad_nelphine.png", "keyboard_hiclipart.png",
+                                 "mouse_muhammad_abdullah.png")]
+    if None in art:
+        print("kept titleimage-source (source images not present)")
+        return
+    pad, kbd, mse = art
+    im = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rounded_rectangle([4, 4, 251, 251], radius=36, fill=(0, 0, 0, 255),
+                                         outline=(120, 200, 60, 255), width=6)
+
+    def place(src, w, h, cx, cy):
+        s = min(w / src.width, h / src.height)
+        a = src.resize((round(src.width * s), round(src.height * s)), Image.LANCZOS)
+        im.alpha_composite(a, (round(cx - a.width / 2), round(cy - a.height / 2)))
+
+    place(pad, 212, 138, 128, 84)
+    place(kbd, 136, 82, 90, 192)
+    place(mse, 62, 86, 198, 186)
+    im.save(os.path.join(HERE, "titleimage-source.png"))
+    print("wrote titleimage-source")
+
+
 if __name__ == "__main__":
     save(from_art("gamepad_nelphine.png"), "icon_gamepad")
     save(from_art("keyboard_hiclipart.png"), "icon_keyboard")
@@ -146,23 +182,4 @@ if __name__ == "__main__":
         ic = Image.open(os.path.join(HERE, n + ".png"))
         prev.alpha_composite(ic, (16 + i * 144, 16))
     prev.save(os.path.join(HERE, "preview.png"))
-
-
-def title_source():
-    """256x256 source for TITLEIMAGE.XBX / SAVEIMAGE.XBX (tools/make-titleimage.ps1)."""
-    im = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle([4, 4, 251, 251], radius=36, fill=(12, 48, 130, 255),
-                        outline=(255, 208, 64, 255), width=6)
-    pad = gamepad().resize((176, 176), Image.LANCZOS)
-    kbd = keyboard().resize((112, 112), Image.LANCZOS)
-    mse = mouse().resize((96, 96), Image.LANCZOS)
-    im.alpha_composite(pad, (40, 4))
-    im.alpha_composite(kbd, (14, 126))
-    im.alpha_composite(mse, (140, 138))
-    im.save(os.path.join(HERE, "titleimage-source.png"))
-    print("wrote titleimage-source")
-
-
-if __name__ == "__main__":
     title_source()
