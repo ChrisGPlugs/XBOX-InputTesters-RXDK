@@ -15,6 +15,10 @@
 #include <xbfont.h>
 #include <xbutil.h>
 #include "launcher_link.h"
+
+// Raw mouse values for the details line.
+static int  g_iWheelTotal  = 0;
+static BYTE g_bLastButtons = 0;
 #include <xbmesh.h>
 
 
@@ -168,6 +172,8 @@ HRESULT CXBoxSample::FrameMove()
 
     if( dwMousePortsChanged )
     {
+        g_iWheelTotal += CurrentMouseState.DebugMouse.cWheel;
+        g_bLastButtons = CurrentMouseState.DebugMouse.bButtons;
         FLOAT fRotX1 = 0.0f, fRotY1 = 0.0f;
         if( CurrentMouseState.DebugMouse.bButtons & 
             XINPUT_DEBUG_MOUSE_LEFT_BUTTON )
@@ -317,7 +323,44 @@ HRESULT CXBoxSample::Render()
         m_Font.DrawText( 48, 36, 0xffffffff,  L"DebugMouse" );
         m_Font.SetScaleFactors( 1.0f, 1.0f );
         m_Font.DrawText( 592, 38, 0xffffff00, m_strFrameRate, XBFONT_RIGHT );
-        
+
+        // Whether older (XDK-built) apps can read this mouse too.
+        DWORD dwCompat = MOUSE_COMPAT_NONE;
+        WCHAR strDetails[96] = { 0 };
+        for( DWORD i = 0; i < XGetPortCount() && MOUSE_COMPAT_NONE == dwCompat; i++ )
+        {
+            dwCompat = XBInput_GetMouseCompat( i );
+            if( MOUSE_COMPAT_NONE != dwCompat )
+                XBInput_GetMouseDetails( i, strDetails, 96 );
+        }
+        m_Font.SetScaleFactors( 0.75f, 0.75f );
+        if( strDetails[0] )
+        {
+            // Driver details and the raw wheel total, to diagnose a mouse from a photo.
+            WCHAR strWheel[64];
+            swprintf( strWheel, 64, L"wheel total %d   buttons %02X", g_iWheelTotal, g_bLastButtons );
+            m_Font.SetScaleFactors( 0.6f, 0.6f );
+            m_Font.DrawText( 64, 120, 0xffa0a0a0, strDetails );
+            m_Font.DrawText( 64, 136, 0xffa0a0a0, strWheel );
+            m_Font.SetScaleFactors( 0.75f, 0.75f );
+        }
+        switch( dwCompat )
+        {
+        case MOUSE_COMPAT_OK:
+            m_Font.DrawText( 64, 76, 0xff80ff80, L"This mouse also works in older XDK-built apps." );
+            break;
+        case MOUSE_COMPAT_LEGACY:
+            m_Font.DrawText( 64, 76, 0xffffff40, L"This mouse works here, but older XDK-built apps\n"
+                                                 L"will see it connected and not read it." );
+            break;
+        case MOUSE_COMPAT_UNKNOWN:
+            m_Font.DrawText( 64, 76, 0xffc0c0c0, L"Couldn't tell if older XDK-built apps read this mouse." );
+            break;
+        case MOUSE_COMPAT_NO_BOOT:
+            m_Font.DrawText( 64, 76, 0xffff6060, L"This mouse refused boot mode: it may not work." );
+            break;
+        }
+
         // Draw the instructions
         m_Font.SetScaleFactors( 0.75f, 0.75f );
         m_Font.DrawText( 64, 248, g_dwHelpFontColors[m_dwHelpFontColorIndex], 
