@@ -53,6 +53,8 @@ extern XINPUT_STATE             g_MouseState[4];
 #define MOUSE_COMPAT_UNKNOWN    3   // couldn't tell
 #define MOUSE_COMPAT_NO_BOOT    4   // the mouse refused boot mode
 DWORD XBInput_GetMouseCompat( DWORD dwPort );
+// One line of driver details for the mouse in a port (empty if none).
+void XBInput_GetMouseDetails( DWORD dwPort, WCHAR* strOut, int iLen );
 
 
 

@@ -9,6 +9,7 @@
 //-----------------------------------------------------------------------------
 #include "mouse.h"
 #include <stdio.h>
+#include <wchar.h>
 
 
 // Stores the current mask of all mice plugged in.
@@ -26,6 +27,7 @@ XINPUT_STATE    g_MouseState[4];
 
 // MOUSE_COMPAT_* for each port, read once when the mouse is opened.
 static DWORD                    g_dwMouseCompat[4]      = { 0, 0, 0, 0 };
+static WCHAR                    g_strMouseDetails[4][96];
 
 // Ask the driver how it set the mouse up. XInputDebugGetMouseInfo is an RXDK
 // extension: with an older RXDK (no such call) this reports nothing.
@@ -35,8 +37,19 @@ static DWORD ReadMouseCompat( DWORD dwPort, HANDLE hDevice )
     XINPUT_DEBUG_MOUSE_INFO Info;
     if( ERROR_SUCCESS != XInputDebugGetMouseInfo( hDevice, &Info ) )
         return MOUSE_COMPAT_NONE;
-    printf( "INPUTTEST mouse port %lu flags 0x%02lx getreport %u x %u/%u\n",
-            dwPort, Info.dwFlags, Info.bGetReportLength, Info.bXBit, Info.bXSize );
+    printf( "INPUTTEST mouse port %lu flags 0x%02lx getreport %u x %u/%u wheel %u/%u"
+            " report %u packet %u descriptor %u (status 0x%04x)\n",
+            dwPort, Info.dwFlags, Info.bGetReportLength, Info.bXBit, Info.bXSize,
+            Info.bWheelBit, Info.bWheelSize, Info.bReportBytes, Info.bMaxPacket,
+            Info.wDescriptorLength, Info.wDescriptorStatus );
+    if( dwPort < 4 )
+        swprintf( g_strMouseDetails[dwPort], 96,
+                  ( Info.dwFlags & XINPUT_DEBUG_MOUSE_INFO_REPORT_MODE )
+                  ? L"own format  flags %02lX  get %u  desc %u/%04X  X %u/%u  W %u/%u  rep %u  pkt %u"
+                  : L"boot  flags %02lX  get %u  desc %u/%04X  X %u/%u  W %u/%u  rep %u  pkt %u",
+                  Info.dwFlags, Info.bGetReportLength, Info.wDescriptorLength, Info.wDescriptorStatus,
+                  Info.bXBit, Info.bXSize, Info.bWheelBit, Info.bWheelSize,
+                  Info.bReportBytes, Info.bMaxPacket );
     if( !( Info.dwFlags & ( XINPUT_DEBUG_MOUSE_INFO_BOOT_SET | XINPUT_DEBUG_MOUSE_INFO_REPORT_MODE ) ) )
         return MOUSE_COMPAT_NO_BOOT;
     if( Info.dwFlags & XINPUT_DEBUG_MOUSE_INFO_LEGACY_FAILS )
@@ -48,6 +61,16 @@ static DWORD ReadMouseCompat( DWORD dwPort, HANDLE hDevice )
     (void)dwPort; (void)hDevice;
     return MOUSE_COMPAT_NONE;
 #endif
+}
+
+void XBInput_GetMouseDetails( DWORD dwPort, WCHAR* strOut, int iLen )
+{
+    strOut[0] = 0;
+    if( dwPort < 4 && g_hMouseDevice[dwPort] && iLen > 0 )
+    {
+        wcsncpy( strOut, g_strMouseDetails[dwPort], iLen - 1 );
+        strOut[iLen - 1] = 0;
+    }
 }
 
 DWORD XBInput_GetMouseCompat( DWORD dwPort )
@@ -92,6 +115,8 @@ DWORD XBInput_GetMouseInput()
                                             XDEVICE_NO_SLOT, NULL );
             g_dwMouseCompat[i] = g_hMouseDevice[i] ? ReadMouseCompat( i, g_hMouseDevice[i] )
                                                    : MOUSE_COMPAT_NONE;
+            if( !g_hMouseDevice[i] )
+                g_strMouseDetails[i][0] = 0;
         }
     }
 
