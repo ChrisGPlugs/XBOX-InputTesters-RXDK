@@ -8,6 +8,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 //-----------------------------------------------------------------------------
 #include "mouse.h"
+#include <stdio.h>
 
 
 // Stores the current mask of all mice plugged in.
@@ -22,6 +23,37 @@ static DWORD                    g_dwLastMousePacket[4]  = { 0, 0, 0, 0 };
 
 // Stores tha actual mouse data.
 XINPUT_STATE    g_MouseState[4];
+
+// MOUSE_COMPAT_* for each port, read once when the mouse is opened.
+static DWORD                    g_dwMouseCompat[4]      = { 0, 0, 0, 0 };
+
+// Ask the driver how it set the mouse up. XInputDebugGetMouseInfo is an RXDK
+// extension: with an older RXDK (no such call) this reports nothing.
+static DWORD ReadMouseCompat( DWORD dwPort, HANDLE hDevice )
+{
+#ifdef XINPUT_DEBUG_MOUSE_INFO_LEGACY_FAILS
+    XINPUT_DEBUG_MOUSE_INFO Info;
+    if( ERROR_SUCCESS != XInputDebugGetMouseInfo( hDevice, &Info ) )
+        return MOUSE_COMPAT_NONE;
+    printf( "INPUTTEST mouse port %lu flags 0x%02lx getreport %u x %u/%u\n",
+            dwPort, Info.dwFlags, Info.bGetReportLength, Info.bXBit, Info.bXSize );
+    if( !( Info.dwFlags & XINPUT_DEBUG_MOUSE_INFO_BOOT_SET ) )
+        return MOUSE_COMPAT_NO_BOOT;
+    if( Info.dwFlags & XINPUT_DEBUG_MOUSE_INFO_LEGACY_FAILS )
+        return MOUSE_COMPAT_LEGACY;
+    if( Info.dwFlags & XINPUT_DEBUG_MOUSE_INFO_LEGACY_UNKNOWN )
+        return MOUSE_COMPAT_UNKNOWN;
+    return MOUSE_COMPAT_OK;
+#else
+    (void)dwPort; (void)hDevice;
+    return MOUSE_COMPAT_NONE;
+#endif
+}
+
+DWORD XBInput_GetMouseCompat( DWORD dwPort )
+{
+    return ( dwPort < 4 && g_hMouseDevice[dwPort] ) ? g_dwMouseCompat[dwPort] : MOUSE_COMPAT_NONE;
+}
 
 
 
@@ -58,6 +90,8 @@ DWORD XBInput_GetMouseInput()
             // Get a handle to the device
             g_hMouseDevice[i] = XInputOpen( XDEVICE_TYPE_DEBUG_MOUSE, i, 
                                             XDEVICE_NO_SLOT, NULL );
+            g_dwMouseCompat[i] = g_hMouseDevice[i] ? ReadMouseCompat( i, g_hMouseDevice[i] )
+                                                   : MOUSE_COMPAT_NONE;
         }
     }
 

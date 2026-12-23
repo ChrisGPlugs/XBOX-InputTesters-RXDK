@@ -45,6 +45,15 @@ DWORD XBInput_GetMouseInput();
 // Stores tha actual mouse data.
 extern XINPUT_STATE             g_MouseState[4];
 
+// What the mouse driver found when it opened the mouse in a port, with an RXDK
+// that has XInputDebugGetMouseInfo (see mouse.cpp). Values for MOUSE_COMPAT_*.
+#define MOUSE_COMPAT_NONE       0   // no mouse, or this RXDK can't tell
+#define MOUSE_COMPAT_OK         1   // older XDK-built apps read this mouse too
+#define MOUSE_COMPAT_LEGACY     2   // only newer RXDK apps read it
+#define MOUSE_COMPAT_UNKNOWN    3   // couldn't tell
+#define MOUSE_COMPAT_NO_BOOT    4   // the mouse refused boot mode
+DWORD XBInput_GetMouseCompat( DWORD dwPort );
+
 
 
 

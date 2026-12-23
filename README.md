@@ -102,6 +102,9 @@ Copies of the three samples live in `testers/`. Their changes:
 - Gamepad: page hint also shows the launcher combo.
 - Mouse: the three-button combo returns to the launcher (was: dashboard).
 - Keyboard: new `exit` console command.
+- Mouse: a line under the title says whether older XDK-built apps can read
+  the connected mouse too. It needs an RXDK with `XInputDebugGetMouseInfo`;
+  built against an older one, the line is left out.
 - Each tester prints `INPUTTEST SCREEN <name>` to the debug output.
   The launcher prints `INPUTTEST READY` and `INPUTTEST SCREEN launcher`.
 
