@@ -35,6 +35,25 @@ code, so the launcher uses the same 640x480 mode.
 
 Keyboards and mice need a USB adapter on a controller port.
 
+### If a mouse does not work
+
+The Mouse tester shows what the driver found under its title: a coloured line
+(whether older XDK-built apps can read this mouse too) and two small grey lines
+(how the driver reads the mouse, a running wheel total and the buttons held).
+If a mouse does not move, scroll or click, turn the wheel a few notches, then
+open an issue with a photo of that screen and the mouse's make and model.
+
+The first grey line reads, for example,
+`own format  flags 5A  get 0  desc 79/0000  X 8/16  W 40/8  rep 8  pkt 8`:
+
+- `own format` or `boot`: whether the mouse is read in its own report format
+  (mice with a wheel) or switched to the boot format (buttons, X, Y)
+- `desc`: bytes of the mouse's HID report descriptor read / USB status
+  (`0000` = read OK)
+- `get`: bytes the mouse answered GET_REPORT with (0: it refused, which is common)
+- `X`, `W`: where X and the wheel are in its report (bit offset / size in bits)
+- `rep`, `pkt`: its report size and USB packet size, in bytes
+
 ## Disc layout
 
 ```
@@ -102,9 +121,12 @@ Copies of the three samples live in `testers/`. Their changes:
 - Gamepad: page hint also shows the launcher combo.
 - Mouse: the three-button combo returns to the launcher (was: dashboard).
 - Keyboard: new `exit` console command.
-- Mouse: a line under the title says whether older XDK-built apps can read
-  the connected mouse too. It needs an RXDK with `XInputDebugGetMouseInfo`;
-  built against an older one, the line is left out.
+- Mouse: lines under the title say whether older XDK-built apps can read
+  the connected mouse too, and how the driver reads it (see "If a mouse does
+  not work"). They need an RXDK with `XInputDebugGetMouseInfo` (RXDK-Libs
+  branch `mouse-boot-leds`, which also fixes the keyboard lock LEDs and
+  mice that would not move or scroll); built against an older RXDK, they are
+  left out.
 - Each tester prints `INPUTTEST SCREEN <name>` to the debug output.
   The launcher prints `INPUTTEST READY` and `INPUTTEST SCREEN launcher`.
 
