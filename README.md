@@ -75,6 +75,14 @@ links in `artwork/source/CREDITS.md` into `artwork/source/` under the names
 given there; without them the script keeps the committed icons. The title
 image (the same three images on black in a green frame) is made from those
 source images too, and kept as `artwork/titleimage-source.png`.
+
+`artwork/cover/` has cover images (762x974) of the same artwork, with and
+without an "Input Tester" title, on a green background and transparent. They
+are made by `artwork/make_cover.py` from the source images, a background image
+and the XBOX Original Bold font (neither of those is in git). The rear cover,
+`artwork/cover/input-tester-back.png` (762x1080), is made by
+`artwork/make_back_cover.py` from the xemu screenshots in
+`artwork/cover/screens/` and the same font.
 `tools/make-titleimage.ps1` turns `artwork/titleimage-source.png` into
 `TITLEIMAGE.XBX` / `SAVEIMAGE.XBX`.
 
@@ -99,7 +107,8 @@ notices.
 
 ## Credits
 
-Menu icons (not covered by the GPL; details in `artwork/source/CREDITS.md`):
+Menu icons, title image and cover images (not covered by the GPL; details in
+`artwork/source/CREDITS.md`):
 
 - Gamepad: "Classic Xbox controller S in Vector" by **Nelphine**
   (https://www.deviantart.com/nelphine/art/Classic-Xbox-controller-S-in-Vector-396759622),
@@ -111,3 +120,5 @@ Menu icons (not covered by the GPL; details in `artwork/source/CREDITS.md`):
   **muhammad.abdullah** on Magnific
   (https://www.magnific.com/free-psd/dark-grey-wireless-computer-mouse-with-scroll-wheel_426595315.htm),
   free with attribution.
+- Cover title font: XBOX Original Bold, (c) Lyric West 2020 (only the
+  rendered text is included, not the font).
