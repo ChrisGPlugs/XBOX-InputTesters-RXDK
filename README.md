@@ -73,7 +73,8 @@ icons are scaled from third-party images (see Credits). Only the finished
 128x128 icons are in git. To rebuild them, download the images from the
 links in `artwork/source/CREDITS.md` into `artwork/source/` under the names
 given there; without them the script keeps the committed icons. The title
-image is drawn by the script.
+image (the same three images on black in a green frame) is made from those
+source images too, and kept as `artwork/titleimage-source.png`.
 `tools/make-titleimage.ps1` turns `artwork/titleimage-source.png` into
 `TITLEIMAGE.XBX` / `SAVEIMAGE.XBX`.
 
