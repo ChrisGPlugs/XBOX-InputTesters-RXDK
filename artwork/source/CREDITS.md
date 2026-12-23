@@ -46,3 +46,9 @@ Front covers: made by `artwork/make_cover.py` from the three images above, plus:
 Rear cover (`input-tester-back.png`): made by `artwork/make_back_cover.py` from
 our own xemu screenshots of the launcher and testers (`cover/screens/`) and
 the same font. Its footer repeats the art credits above.
+
+Disc labels (`input-tester-disc.png`, `input-tester-disc-no-overlay.png`):
+made by `artwork/make_disc.py` from the three images above, the same
+background and font, and a blank Xbox disc overlay supplied by the project
+owner (not in git). The overlay, seen in `input-tester-disc.png`, carries the
+Xbox logo, a Microsoft trademark; this is an unofficial homebrew disc.
