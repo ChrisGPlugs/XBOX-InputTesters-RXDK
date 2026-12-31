@@ -28,6 +28,21 @@ To get back to the launcher from a tester:
 - Keyboard tester: type `exit` in its console (Esc opens the console)
 - Mouse tester: press the left, right and wheel buttons together
 
+### Other USB controllers (from v1.1.0)
+
+From v1.1.0 the testers are built on an RXDK whose driver also reads some
+non-Xbox USB pads (driver work by **HoRnEyDvL**) and hands them to titles as
+an ordinary Xbox controller, so they show up in the **Gamepad** tester:
+
+- PlayStation DualShock 4 and DualSense
+- Nintendo Switch Pro Controller and Joy-Con charging grip (one pad)
+- Xbox One / Series and wired Xbox 360 controllers
+- Steam Controller and Winbrook pads
+
+Plug them in through a USB adapter in a controller port. We have not tested
+these ourselves yet: reports (which pad, which adapter, what works) are
+welcome. The console's own in-game reset combo works with them too.
+
 The samples framework's own **LT + RT + BLACK** still goes to the dashboard.
 
 Video: the testers draw a fixed 640x480 screen and have no 480p/720p/1080i
@@ -124,9 +139,11 @@ Copies of the three samples live in `testers/`. Their changes:
 - Mouse: lines under the title say whether older XDK-built apps can read
   the connected mouse too, and how the driver reads it (see "If a mouse does
   not work"). They need an RXDK with `XInputDebugGetMouseInfo` (RXDK-Libs
-  branch `mouse-boot-leds`, which also fixes the keyboard lock LEDs and
-  mice that would not move or scroll); built against an older RXDK, they are
-  left out.
+  branch `usb-mouse-keyboard` on ChrisGPlugs/RXDK-Libs, which also fixes the
+  keyboard lock LEDs and mice that would not move or scroll; v1.0.0 used the
+  older branch `mouse-boot-leds` with the same fixes); built against an older
+  RXDK, they are left out. Releases from v1.1.0 are built on Team Resurgent's
+  RXDK-Libs with that branch merged in.
 - Each tester prints `INPUTTEST SCREEN <name>` to the debug output.
   The launcher prints `INPUTTEST READY` and `INPUTTEST SCREEN launcher`.
 
